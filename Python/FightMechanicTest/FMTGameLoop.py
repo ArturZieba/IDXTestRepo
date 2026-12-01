@@ -102,31 +102,32 @@ def fight_enemies_specified(turnlength, player, enemy):
     counter = 0 # Counter for enemy kills limit
     while True:
         while player.isalive & enemy.isalive & (counter < 2):
-            #counter += 1
             print(f"{ counter } loop")
-    
+
+            if counter < 2:
             # Enemy kills limit to avoid infinite looping
             #if counter == 2:
             #    counter = 0
             #    return
 
-            # First check if player or enemy have more than 0 currenthealth
-            if enemy.currenthealth <= 0:
-                enemy.death(player)
-                counter += 1
-                # No return statement here, keeps going on until player's death in the return statement
-            if player.currenthealth <= 0:
-                enemyinstance.spawn_random_enemy()
-                player.death()
-                return # Exit loop when player dies
+                # First check if player or enemy have more than 0 currenthealth
+                if enemy.currenthealth <= 0:
+                    counter += 1
+                    enemy.death(player)
+                    enemy.spawn_random_enemy()
+                    # No return statement here, keeps going on until player's death in the return statement
+                if player.currenthealth <= 0:
+                    enemyinstance.spawn_random_enemy()
+                    player.death()
+                    return # Exit loop when player dies
 
-            # If both the player and enemy remain alive then run turns based on their attackspeed
-            if player.attackspeed > enemy.attackspeed:
-                player_turn(turnlength, player, enemy)
-            if player.attackspeed < enemy.attackspeed:
-                enemy_turn(turnlength, player, enemy)
-            if player.attackspeed == enemy.attackspeed:
-                both_turn(turnlength, player, enemy)
+                # If both the player and enemy remain alive then run turns based on their attackspeed
+                if player.attackspeed > enemy.attackspeed:
+                    player_turn(turnlength, player, enemy)
+                if player.attackspeed < enemy.attackspeed:
+                    enemy_turn(turnlength, player, enemy)
+                if player.attackspeed == enemy.attackspeed:
+                    both_turn(turnlength, player, enemy)
         return
 
 # Run fight loop for one enemy - player and enemy attacking based on their attack speed difference - ends on player or enemy death
