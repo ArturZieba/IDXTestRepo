@@ -98,27 +98,20 @@ def fight_until_death(turnlength, player, enemy):
 
 # Run fight loop continuously for a specified number of enemies - player and enemy attacking based on their attack speed difference - ends on player death
 def fight_enemies_specified(turnlength, player, enemy):
-    print("Fight specified number of enemies WIP\n")
     counter = 0 # Counter for enemy kills limit
+    
     while True:
-        while player.isalive & enemy.isalive & (counter < 2): 
-            # Enemy kills limit to avoid infinite looping
-            #if counter == 2:
-            #    counter = 0
-            #    return
-            
-            # Clean up
-            
-                print(f"{ counter } loop")
-
+        while player.isalive & enemy.isalive & (counter < 2):
                 # First check if player or enemy have more than 0 currenthealth
                 if enemy.currenthealth <= 0:
                     counter += 1
                     enemy.death(player)
                     enemy.spawn_random_enemy()
+                    
+                    # Once kill counter reaches specified number exit the loop
                     if counter >= 2:
                         return
-                    # No return statement here, keeps going on until player's death in the return statement
+
                 if player.currenthealth <= 0:
                     enemyinstance.spawn_random_enemy()
                     player.death()
