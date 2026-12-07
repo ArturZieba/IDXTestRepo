@@ -101,6 +101,11 @@ def fight_enemies_specified(turnlength, player, enemy):
     counter = 0 # Counter for enemy kills limit
     killslimit = 3 # Limit of enemy kills to be reached to stop the loop
 
+    userinput = input("\nType in how many enemies to fight (2 - 100): ")
+    print(" ")
+    killslimit = int(userinput) # Change string from input to integer to make sure it works with other defs using this variable
+    print(f"\nEnemies to fight set to: {killslimit}\n")
+
     while True:
         while player.isalive & enemy.isalive & (counter < killslimit):
                 # First check if player or enemy have more than 0 currenthealth
