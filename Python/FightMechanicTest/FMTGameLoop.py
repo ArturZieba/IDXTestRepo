@@ -103,20 +103,21 @@ def fight_enemies_specified(turnlength, player, enemy):
 
     userinput = input("\nType in how many enemies to fight (2 - 100): ")
     print(" ")
-    killslimit = int(userinput) # Change string from input to integer to make sure it works with other defs using this variable
-    print(f"\nEnemies to fight set to: {killslimit}\n")
+    if (2 <= int(userinput) <= 100):
+        killslimit = int(userinput) # Change string from input to integer to make sure it works with other defs using this variable
+        print(f"\nEnemies to fight set to: {killslimit}\n")
 
-    while True:
-        while player.isalive & enemy.isalive & (counter < killslimit):
+        while True:
+            while player.isalive & enemy.isalive & (counter < killslimit):
                 # First check if player or enemy have more than 0 currenthealth
                 if enemy.currenthealth <= 0:
                     counter += 1
                     enemy.death(player)
                     enemy.spawn_random_enemy()
                     
-                    # Once kill counter reaches specified number exit the loop
-                    if counter >= killslimit:
-                        return
+                # Once kill counter reaches specified number exit the loop
+                if counter >= killslimit:
+                    return
 
                 if player.currenthealth <= 0:
                     enemyinstance.spawn_random_enemy()
@@ -130,6 +131,8 @@ def fight_enemies_specified(turnlength, player, enemy):
                     enemy_turn(turnlength, player, enemy)
                 if player.attackspeed == enemy.attackspeed:
                     both_turn(turnlength, player, enemy)
+        return
+    else: 
         return
 
 # Run fight loop for one enemy - player and enemy attacking based on their attack speed difference - ends on player or enemy death
