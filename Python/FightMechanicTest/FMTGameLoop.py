@@ -99,7 +99,7 @@ def fight_until_death(turnlength, player, enemy):
 # Run fight loop continuously for a specified number of enemies - player and enemy attacking based on their attack speed difference - ends on player death
 def fight_enemies_specified(turnlength, player, enemy):
     counter = 0 # Counter for enemy kills limit
-    killslimit = 3 # Limit of enemy kills to be reached to stop the loop
+    killslimit = 2 # Limit of enemy kills to be reached to stop the loop
 
     userinput = input("\nType in how many enemies to fight (2 - 100): ")
     print(" ")
@@ -133,6 +133,7 @@ def fight_enemies_specified(turnlength, player, enemy):
                     both_turn(turnlength, player, enemy)
         return
     else: 
+        print("Invalid input, please provide value between 2 and 100\n")
         return
 
 # Run fight loop for one enemy - player and enemy attacking based on their attack speed difference - ends on player or enemy death
