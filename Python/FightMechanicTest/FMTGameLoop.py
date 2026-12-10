@@ -103,7 +103,13 @@ def fight_enemies_specified(turnlength, player, enemy):
 
     userinput = input("\nType in how many enemies to fight (2 - 100): ")
     print(" ")
-    if (2 <= int(userinput) <= 100):
+    try: 
+        userinput = int(userinput)
+    except:
+        print("Invalid input, please provide an integer\n")
+        return
+
+    if(2 <= int(userinput) <= 100):
         killslimit = int(userinput) # Change string from input to integer to make sure it works with other defs using this variable
         print(f"\nEnemies to fight set to: {killslimit}\n")
 
@@ -114,7 +120,7 @@ def fight_enemies_specified(turnlength, player, enemy):
                     counter += 1
                     enemy.death(player)
                     enemy.spawn_random_enemy()
-                    
+                        
                 # Once kill counter reaches specified number exit the loop
                 if counter >= killslimit:
                     return
@@ -132,10 +138,10 @@ def fight_enemies_specified(turnlength, player, enemy):
                 if player.attackspeed == enemy.attackspeed:
                     both_turn(turnlength, player, enemy)
         return
-    else: 
-        print("Invalid input, please provide value between 2 and 100\n")
-        return
-
+    else:
+        print("Invalid input, please provide a value between 2 and 100\n")
+    return
+    
 # Run fight loop for one enemy - player and enemy attacking based on their attack speed difference - ends on player or enemy death
 def fight_one_enemy(turnlength, player, enemy):
     while True:
