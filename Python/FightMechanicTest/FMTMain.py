@@ -13,7 +13,6 @@ if __name__ == "__main__":
     #fight_start_player_dead_prompt add input check (other input than 1 or 2)
     #change_turn_length add input check (other than non negative float, cap at some value)
     
-    #Keep enemy enemy.spawn_random_enemy() at FMTEnemy and other locations in mind (should it be tied into death or no?)
     #Further work on a legitimate way to revive player
     #Add option to revive player for free/gold?
     #Add gear/attributes/something to adjust player stats

@@ -63,4 +63,3 @@ Experience granted: {self.experiencegranted}
         self.isalive = False
         print("Enemy dead")
         print(f"Experience granted: {self.experiencegranted}\n")
-        #self.spawn_random_enemy()

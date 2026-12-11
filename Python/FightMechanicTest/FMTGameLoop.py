@@ -83,8 +83,9 @@ def fight_until_death(turnlength, player, enemy):
             # First check if player or enemy have more than 0 currenthealth
             if enemy.currenthealth <= 0:
                 enemy.death(player)
+                enemy.spawn_random_enemy()
             if player.currenthealth <= 0:
-                enemyinstance.spawn_random_enemy()
+                enemy.spawn_random_enemy()
                 player.death()
                 return # Exit loop when player dies
 
@@ -126,7 +127,7 @@ def fight_enemies_specified(turnlength, player, enemy):
                     return
 
                 if player.currenthealth <= 0:
-                    enemyinstance.spawn_random_enemy()
+                    enemy.spawn_random_enemy()
                     player.death()
                     return # Exit loop when player dies
 
@@ -149,6 +150,7 @@ def fight_one_enemy(turnlength, player, enemy):
             # First check if player or enemy have more than 0 currenthealth
             if enemy.currenthealth <= 0:
                 enemy.death(player)
+                enemy.spawn_random_enemy()
                 return # Exit loop when enemy dies
             if player.currenthealth <= 0:
                 enemyinstance.spawn_random_enemy()
