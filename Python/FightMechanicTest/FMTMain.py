@@ -16,4 +16,4 @@ if __name__ == "__main__":
     #Further work on a legitimate way to revive player
     #Add option to revive player for free/gold?
     #Add gear/attributes/something to adjust player stats
-    #Local repo 5-12-2026
+    #Local repo 14-12-2026
