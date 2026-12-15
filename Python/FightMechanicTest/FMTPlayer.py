@@ -5,7 +5,7 @@ import FMTTools # For random_integer() def
 # Class used for object of the player's character
 class Player:
     # Player default values initialization
-    def __init__(self, currenthealth = 100, maximumhealth = 100, level = 0, currentexperience = 0, experiencerequired = 5, damagemin = 1, damagemax = 3, attackspeed = 2, isalive = True):#, target = Enemy()): 
+    def __init__(self, currenthealth = 100, maximumhealth = 100, level = 0, currentexperience = 0, experiencerequired = 5, damagemin = 1, damagemax = 3, attackspeed = 2, isalive = True, gold = 0): 
         self.currenthealth = currenthealth
         self.maximumhealth = maximumhealth
         self.level = level
@@ -16,6 +16,7 @@ class Player:
         self.damage = FMTTools.random_integer(damagemin, damagemax)
         self.attackspeed = attackspeed
         self.isalive = isalive
+        self.gold = gold
 
     # Print full player stats info
     def info(self):
@@ -31,6 +32,7 @@ Damage maximum: {self.damagemax}
 Damage current roll: {self.damage}
 Attack speed: {self.attackspeed}
 Alive: {self.isalive}
+Gold: {self.gold}
 =====\n""")
 
     # Level up the player once they reach required experience
