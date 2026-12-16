@@ -13,7 +13,8 @@ class EnemyRoster():
             "isalive": True,
             "spawnweight": 15,
             "level": 1,
-            "experiencegranted": 2
+            "experiencegranted": 2,
+            "goldreward": 1
         }
 
     #Ogre (Level 2)
@@ -27,7 +28,8 @@ class EnemyRoster():
             "isalive": True,
             "spawnweight": 10,
             "level": 2,
-            "experiencegranted": 10
+            "experiencegranted": 10,
+            "goldreward": 2
         }
 
     # Dragon (Level 3)
@@ -41,7 +43,8 @@ class EnemyRoster():
             "isalive": True,
             "spawnweight": 1,
             "level": 3,
-            "experiencegranted": 50
+            "experiencegranted": 50,
+            "goldreward": 25
         }
 
     # List of all monsters available to spawn

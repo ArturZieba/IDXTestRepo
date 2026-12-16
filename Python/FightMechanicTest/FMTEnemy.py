@@ -4,7 +4,7 @@ import FMTTools # For random_integer() def
 # Class used for objects that the player fights
 class Enemy:
     # Enemy default values initialization
-    def __init__(self, name = "Enemy", currenthealth = 10, maximumhealth = 10, damagemin = 1, damagemax = 3, attackspeed = 1, isalive = True, spawnweight = 0, level = 0, experiencegranted = 1):#, target = Player()):
+    def __init__(self, name = "Enemy", currenthealth = 10, maximumhealth = 10, damagemin = 1, damagemax = 3, attackspeed = 1, isalive = True, spawnweight = 0, level = 0, experiencegranted = 1, goldreward = 1):
         self.name = name
         self.currenthealth = currenthealth
         self.maximumhealth = maximumhealth
@@ -16,6 +16,7 @@ class Enemy:
         self.spawnweight = spawnweight
         self.level = level
         self.experiencegranted = experiencegranted
+        self.goldreward = goldreward
 
     # Print full enemy stats info
     def info(self):
@@ -32,6 +33,7 @@ Alive: {self.isalive}
 Spawn weight: {self.spawnweight}
 Level: {self.level}
 Experience granted: {self.experiencegranted}
+Gold reward: {self.goldreward}
 =====\n""")
 
     # Attack a target
@@ -51,7 +53,7 @@ Experience granted: {self.experiencegranted}
         chosenenemy = FMTEnemyRoster.EnemyRoster.choose_random_enemy()
 
         # Initialize Enemy class with values of a randomly chosen enemy - "spawn" it
-        self.__init__(chosenenemy["name"], chosenenemy["maximumhealth"], chosenenemy["currenthealth"], chosenenemy["damagemin"], chosenenemy["damagemax"], chosenenemy["attackspeed"], chosenenemy["isalive"], chosenenemy["spawnweight"], chosenenemy["level"], chosenenemy["experiencegranted"])
+        self.__init__(chosenenemy["name"], chosenenemy["maximumhealth"], chosenenemy["currenthealth"], chosenenemy["damagemin"], chosenenemy["damagemax"], chosenenemy["attackspeed"], chosenenemy["isalive"], chosenenemy["spawnweight"], chosenenemy["level"], chosenenemy["experiencegranted"], chosenenemy["goldreward"])
 
     # Grant rewards to the source that caused death
     def grant_rewards(self, target):
