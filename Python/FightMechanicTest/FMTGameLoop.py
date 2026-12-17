@@ -23,7 +23,7 @@ def change_turn_length():
 # Prints menu selection options
 def print_menu_options():
     print("""REGULAR MENU                           DEBUG MENU
-1 - Fight until death                   r - Revive player
+1 - Fight until death (up to 100 kils)  r - Revive player
 2 - Fight specified number of enemies   g - Set current and maximum player health
 3 - Fight one enemy                     n - Reroll current enemy
 4 - Fight controlling each turn         t - Set turn length
@@ -78,12 +78,21 @@ def both_turn(turnlength, player, enemy):
 
 # Run fight loop continuously until player dies (or a limit is reached) - player and enemy attacking based on their attack speed difference - ends on player death
 def fight_until_death(turnlength, player, enemy):
+    counter = 0 # Counter for enemy kills limit
+    killslimit = 100 # Limit of enemy kills to be reached to stop the loop
+
     while True:
         while player.isalive & enemy.isalive:
             # First check if player or enemy have more than 0 currenthealth
             if enemy.currenthealth <= 0:
+                counter += 1
                 enemy.death(player)
                 enemy.spawn_random_enemy()
+
+            # Once kill counter reaches specified number exit the loop - safeguard against infinite loop
+            if counter >= killslimit:
+                return
+
             if player.currenthealth <= 0:
                 enemy.spawn_random_enemy()
                 player.death()
