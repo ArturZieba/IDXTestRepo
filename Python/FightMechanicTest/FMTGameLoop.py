@@ -44,6 +44,13 @@ def fight_start_player_dead_prompt():
 2 - Revive for free with half Health  
 
 Choose a way to revive: """)
+    
+    try: 
+        userinput = int(userinput)
+    except:
+        print("Invalid input, please provide an integer\n")
+        return
+    
     # 1 - Revive with full health for a price
     if userinput == "1":
         player_revive()
