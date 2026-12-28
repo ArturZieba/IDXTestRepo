@@ -4,7 +4,8 @@ if __name__ == "__main__":
     # Start the full game loop
     FMTGameLoop.game_loop()
 
-    #Split player_revive into gold and free versions so that the health is subtracted implicitly in the def rather than in another def after the base revive
+    #Investigate input try block blocking revive statement (string from input display?)
+    #Split player_revive_paid into gold and free versions so that the health is subtracted implicitly in the def rather than in another def after the base revive
     #Player level up shows up before enemy dead - adjust this to flip the order?
     #fight_start_player_dead_prompt add input check (other input than 1 or 2)
     #change_turn_length add input check (other than non negative float, cap at some value)

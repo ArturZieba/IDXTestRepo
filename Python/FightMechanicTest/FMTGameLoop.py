@@ -33,7 +33,7 @@ def print_menu_options():
 =====""")
 
 # Revive player
-def player_revive():
+def player_revive_paid():
     playerinstance.currenthealth = playerinstance.maximumhealth
     playerinstance.isalive = True
 
@@ -45,20 +45,20 @@ def fight_start_player_dead_prompt():
 
 Choose a way to revive: """)
     
-    try: 
-        userinput = int(userinput)
-    except:
-        print("Invalid input, please provide an integer\n")
-        return
+    #try: 
+    #    userinput = int(userinput)
+    #except:
+    #    print("Invalid input, please provide an integer\n")
+    #    return
     
     # 1 - Revive with full health for a price
     if userinput == "1":
-        player_revive()
+        player_revive_paid()
         print("""\nPaid X gold
 Reviving with full Health\n""")
     # 2 - Revive for free with a penalty
     elif userinput == "2":
-        player_revive()
+        player_revive_paid()
         playerinstance.currenthealth = math.floor(playerinstance.maximumhealth / 2)
         print("\nReviving with half Health\n")
 
@@ -235,7 +235,7 @@ def game_loop():
 
         # r - Revive player
         elif userinput == "r":
-            player_revive()
+            player_revive_paid()
             print("Revived player with current health set to maximum health\n")
 
         # g - Set current and maximum player health
