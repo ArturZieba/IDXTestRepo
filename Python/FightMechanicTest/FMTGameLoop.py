@@ -39,25 +39,26 @@ def player_revive_paid():
 
 # Prompt that is displayed when attempting to start combat while the player is dead
 def fight_start_player_dead_prompt():
-    print("Player is dead\n")
-    userinput = input("""1 - Revive for X gold with full Health
+    userinputplayerdeadselection = input("""Player is dead
+1 - Revive for X gold with full Health
 2 - Revive for free with half Health  
 
 Choose a way to revive: """)
+    print(" ")
     
-    #try: 
-    #    userinput = int(userinput)
-    #except:
-    #    print("Invalid input, please provide an integer\n")
-    #    return
+    try: 
+        userinputplayerdeadselection = int(userinputplayerdeadselection)
+    except:
+        print("Invalid input, please provide an integer\n")
+        return
     
     # 1 - Revive with full health for a price
-    if userinput == "1":
+    if userinputplayerdeadselection == "1":
         player_revive_paid()
         print("""\nPaid X gold
 Reviving with full Health\n""")
     # 2 - Revive for free with a penalty
-    elif userinput == "2":
+    elif userinputplayerdeadselection == "2":
         player_revive_paid()
         playerinstance.currenthealth = math.floor(playerinstance.maximumhealth / 2)
         print("\nReviving with half Health\n")
